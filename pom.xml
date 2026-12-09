@@ -20,14 +20,14 @@
         <relativePath/>
     </parent>
 
-    <groupId>org.eclipse.energeia</groupId>
-    <artifactId>energeia-parent</artifactId>
+    <groupId>org.eclipse.conatia</groupId>
+    <artifactId>conatia-parent</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     <packaging>pom</packaging>
 
-    <name>Eclipse Energeia</name>
+    <name>Eclipse Conatia</name>
     <description>Implementation of Jakarta Agentic Artificial Intelligence</description>
-    <url>https://github.com/ivargrimstad/energeia</url>
+    <url>https://github.com/ivargrimstad/conatia</url>
 
     <licenses>
         <license>
@@ -38,19 +38,19 @@
     </licenses>
 
     <scm>
-        <connection>scm:git:https://github.com/ivargrimstad/energeia.git</connection>
-        <developerConnection>scm:git:git@github.com:ivargrimstad/energeia.git</developerConnection>
-        <url>https://github.com/ivargrimstad/energeia</url>
+        <connection>scm:git:https://github.com/ivargrimstad/conatia.git</connection>
+        <developerConnection>scm:git:git@github.com:ivargrimstad/conatia.git</developerConnection>
+        <url>https://github.com/ivargrimstad/conatia</url>
     </scm>
 
     <issueManagement>
         <system>GitHub</system>
-        <url>https://github.com/ivargrimstad/energeia/issues</url>
+        <url>https://github.com/ivargrimstad/conatia/issues</url>
     </issueManagement>
 
     <modules>
-        <module>energeia-core</module>
-        <module>energeia-tck</module>
+        <module>conatia-core</module>
+        <module>conatia-tck</module>
     </modules>
 
     <properties>
