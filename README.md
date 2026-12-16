@@ -1,5 +1,7 @@
 # Eclipse Conatia
 
+[![TCK](https://github.com/ivargrimstad/conatia/actions/workflows/tck.yml/badge.svg?branch=main)](https://github.com/ivargrimstad/conatia/actions/workflows/tck.yml?query=branch%3Amain)
+
 Eclipse Conatia is an implementation of
 [Jakarta Agentic Artificial Intelligence 1.0](https://github.com/jakartaee/agentic-ai).
 It is built entirely on CDI and has no runtime dependencies beyond what a Jakarta EE
