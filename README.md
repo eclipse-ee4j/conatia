@@ -1,6 +1,6 @@
 # Eclipse Conatia
 
-[![TCK](https://github.com/ivargrimstad/conatia/actions/workflows/tck.yml/badge.svg?branch=main)](https://github.com/ivargrimstad/conatia/actions/workflows/tck.yml?query=branch%3Amain)
+[![TCK](https://github.com/eclipse-ee4j/conatia/actions/workflows/tck.yml/badge.svg?branch=main)](https://github.com/eclipse-ee4j/conatia/actions/workflows/tck.yml?query=branch%3Amain)
 
 Eclipse Conatia is an implementation of
 [Jakarta Agentic Artificial Intelligence 1.0](https://github.com/jakartaee/agentic-ai).
