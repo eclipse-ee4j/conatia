@@ -27,7 +27,7 @@
 
     <name>Eclipse Conatia</name>
     <description>Implementation of Jakarta Agentic Artificial Intelligence</description>
-    <url>https://github.com/ivargrimstad/conatia</url>
+    <url>https://github.com/eclipse-ee4j/conatia</url>
 
     <licenses>
         <license>
@@ -38,14 +38,14 @@
     </licenses>
 
     <scm>
-        <connection>scm:git:https://github.com/ivargrimstad/conatia.git</connection>
-        <developerConnection>scm:git:git@github.com:ivargrimstad/conatia.git</developerConnection>
-        <url>https://github.com/ivargrimstad/conatia</url>
+        <connection>scm:git:https://github.com/eclipse-ee4j/conatia.git</connection>
+        <developerConnection>scm:git:git@github.com:eclipse-ee4j/conatia.git</developerConnection>
+        <url>https://github.com/eclipse-ee4j/conatia</url>
     </scm>
 
     <issueManagement>
         <system>GitHub</system>
-        <url>https://github.com/ivargrimstad/conatia/issues</url>
+        <url>https://github.com/eclipse-ee4j/conatia/issues</url>
     </issueManagement>
 
     <modules>
