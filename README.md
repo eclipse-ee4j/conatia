@@ -47,7 +47,7 @@ Copy two bundles into GlassFish, set one JVM option and restart the server. Cona
 
 ```sh
 mvn install
-cp ~/.m2/repository/jakarta/agentic-ai/jakarta.agentic-ai-api/1.0.0-SNAPSHOT/jakarta.agentic-ai-api-1.0.0-SNAPSHOT.jar \
+cp ~/.m2/repository/jakarta/agentic-ai/jakarta.agentic-ai-api/1.0.0-RC1/jakarta.agentic-ai-api-1.0.0-RC1.jar \
    $GLASSFISH_HOME/glassfish/modules/autostart/jakarta.agentic-ai-api.jar
 cp conatia-core/target/conatia-core-1.0.0-SNAPSHOT.jar \
    $GLASSFISH_HOME/glassfish/modules/conatia-core.jar
@@ -76,7 +76,7 @@ Applications then depend on the API with `provided` scope:
 <dependency>
     <groupId>jakarta.agentic-ai</groupId>
     <artifactId>jakarta.agentic-ai-api</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>1.0.0-RC1</version>
     <scope>provided</scope>
 </dependency>
 ```

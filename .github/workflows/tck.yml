@@ -17,9 +17,6 @@ on:
     branches: [ main ]
   pull_request:
   workflow_dispatch:
-  schedule:
-    # The API and TCK are published as snapshots only, so catch upstream changes daily.
-    - cron: '0 4 * * *'
 
 permissions:
   contents: read
@@ -49,8 +46,7 @@ jobs:
           cache: maven
 
       - name: Build and run the TCK
-        # -U picks up the latest API and TCK snapshots.
-        run: mvn --batch-mode --no-transfer-progress -U verify
+        run: mvn --batch-mode --no-transfer-progress verify
 
       - name: Upload test reports
         if: always()

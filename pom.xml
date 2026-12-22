@@ -58,7 +58,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <!-- Provided by the runtime -->
-        <jakarta.agentic-ai.version>1.0.0-SNAPSHOT</jakarta.agentic-ai.version>
+        <jakarta.agentic-ai.version>1.0.0-RC1</jakarta.agentic-ai.version>
         <jakarta.ee.version>11.0.0</jakarta.ee.version>
         <microprofile-config.version>3.1</microprofile-config.version>
 
@@ -73,20 +73,6 @@
         <arquillian.version>1.10.0.Final</arquillian.version>
         <arquillian.glassfish.version>1.8</arquillian.glassfish.version>
     </properties>
-
-    <!-- The Jakarta Agentic AI API and TCK are published as snapshots only. -->
-    <repositories>
-        <repository>
-            <id>central-snapshots</id>
-            <url>https://central.sonatype.com/repository/maven-snapshots/</url>
-            <releases>
-                <enabled>false</enabled>
-            </releases>
-            <snapshots>
-                <enabled>true</enabled>
-            </snapshots>
-        </repository>
-    </repositories>
 
     <dependencyManagement>
         <dependencies>
