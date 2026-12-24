@@ -21,15 +21,21 @@ import jakarta.enterprise.event.Observes;
 import jakarta.enterprise.event.ObservesAsync;
 
 import java.lang.annotation.Annotation;
+import java.lang.reflect.GenericArrayType;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.lang.reflect.Parameter;
+import java.lang.reflect.ParameterizedType;
+import java.lang.reflect.Type;
+import java.lang.reflect.TypeVariable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import org.eclipse.conatia.workflow.PhaseMethod.Phase;
@@ -183,12 +189,15 @@ public final class AgentIntrospector {
                 String signature = method.getName() + Arrays.toString(method.getParameterTypes());
                 boolean inheritable = !Modifier.isPrivate(method.getModifiers())
                         && !Modifier.isStatic(method.getModifiers());
-                if (inheritable && overridden.contains(signature)) {
+                // A generic superclass method is overridden with the type argument, not the erasure.
+                String resolved = method.getName() + Arrays.toString(resolvedParameterTypes(method, agentClass));
+                if (inheritable && (overridden.contains(signature) || overridden.contains(resolved))) {
                     continue;
                 }
                 declared.add(method);
                 if (inheritable) {
                     overridden.add(signature);
+                    overridden.add(resolved);
                 }
             }
             perClass.add(declared);
@@ -197,6 +206,37 @@ public final class AgentIntrospector {
         List<Method> result = new ArrayList<>();
         perClass.forEach(result::addAll);
         return result;
+    }
+
+    /** The parameter types of an inherited method as seen from the agent class. */
+    private static Class<?>[] resolvedParameterTypes(Method method, Class<?> agentClass) {
+        Map<TypeVariable<?>, Type> arguments = new HashMap<>();
+        for (Class<?> c = agentClass; c != method.getDeclaringClass(); c = c.getSuperclass()) {
+            if (c.getGenericSuperclass() instanceof ParameterizedType parent) {
+                TypeVariable<?>[] variables = c.getSuperclass().getTypeParameters();
+                for (int i = 0; i < variables.length; i++) {
+                    arguments.put(variables[i], parent.getActualTypeArguments()[i]);
+                }
+            }
+        }
+        return Arrays.stream(method.getGenericParameterTypes())
+                .map(type -> erase(type, arguments))
+                .toArray(Class<?>[]::new);
+    }
+
+    private static Class<?> erase(Type type, Map<TypeVariable<?>, Type> arguments) {
+        if (type instanceof Class<?> raw) {
+            return raw;
+        }
+        if (type instanceof ParameterizedType parameterized) {
+            return erase(parameterized.getRawType(), arguments);
+        }
+        if (type instanceof GenericArrayType array) {
+            return erase(array.getGenericComponentType(), arguments).arrayType();
+        }
+        TypeVariable<?> variable = (TypeVariable<?>) type;
+        Type argument = arguments.get(variable);
+        return erase(argument != null ? argument : variable.getBounds()[0], arguments);
     }
 
     private static List<Method> declaredInOrder(Class<?> c) {
