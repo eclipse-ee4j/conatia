@@ -1,0 +1,58 @@
+#
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+# This program and the accompanying materials are made available under the
+# terms of the Eclipse Public License v. 2.0 which is available at
+# https://www.eclipse.org/legal/epl-2.0.
+#
+# SPDX-License-Identifier: EPL-2.0
+#
+
+# Publishes conatia-parent and conatia-core snapshots to the Central Portal:
+# https://central.sonatype.com/repository/maven-snapshots/
+#
+# Needs a Central Portal user token with access to the org.eclipse.conatia namespace, stored in the
+# secrets CENTRAL_USERNAME and CENTRAL_PASSWORD. Snapshots must be enabled for the namespace.
+
+name: Publish snapshot
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # Forks have no credentials.
+    if: github.repository == 'eclipse-ee4j/conatia' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          server-id: central-snapshots
+          server-username: CENTRAL_USERNAME
+          server-password: CENTRAL_PASSWORD
+
+      # The repository only accepts -SNAPSHOT versions, so a release version fails here.
+      - name: Test and publish
+        run: >
+          mvn --batch-mode --no-transfer-progress deploy
+          --projects conatia-core --also-make
+          -DaltDeploymentRepository=central-snapshots::https://central.sonatype.com/repository/maven-snapshots/
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
